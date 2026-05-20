@@ -1,4 +1,4 @@
- html
+ 
 
 
 <!DOCTYPE html>
@@ -8,25 +8,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Faculdade Zait - Teologia</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f7f7f7;
+      background: #f5f7fb;
       color: #222;
       line-height: 1.6;
     }
 
     header {
-      background: #1f3a5f;
+      background: linear-gradient(135deg, #1f3a5f, #2f5d8a);
       color: white;
-      padding: 30px 20px;
+      padding: 40px 20px;
       text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1rem;
     }
 
     nav {
       background: #16324f;
       text-align: center;
       padding: 12px;
+      position: sticky;
+      top: 0;
     }
 
     nav a {
@@ -37,21 +53,40 @@
     }
 
     main {
-      max-width: 900px;
+      max-width: 1100px;
       margin: 30px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      padding: 0 20px;
     }
 
-    h1, h2 {
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    h2 {
       color: #1f3a5f;
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .item {
+      background: #f9fafc;
+      border: 1px solid #e3e8f0;
+      border-radius: 10px;
+      padding: 18px;
     }
 
     .btn {
       display: inline-block;
-      margin-top: 15px;
+      margin-top: 12px;
       padding: 12px 18px;
       background: #1f3a5f;
       color: white;
@@ -59,46 +94,120 @@
       border-radius: 6px;
     }
 
+    .tag {
+      display: inline-block;
+      background: #dfe9f7;
+      color: #1f3a5f;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
     footer {
       text-align: center;
       padding: 20px;
+      background: #e9edf3;
       margin-top: 30px;
-      background: #eee;
       font-size: 14px;
+    }
+
+    ul {
+      padding-left: 20px;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>Faculdade Zait</h1>
-    <p>Curso de Teologia</p>
+    <p>Curso de Teologia, ementas, artigos e materiais de apoio</p>
   </header>
 
   <nav>
     <a href="#sobre">Sobre</a>
-    <a href="#curso">Curso</a>
+    <a href="#ementas">Ementas</a>
+    <a href="#artigos">Artigos</a>
     <a href="#contato">Contato</a>
   </nav>
 
   <main>
-    <section id="sobre">
+    <section class="card" id="sobre">
       <h2>Bem-vindo</h2>
       <p>
-        A Faculdade Zait oferece uma formação voltada ao estudo da Teologia,
-        com conteúdo acessível e focado no crescimento acadêmico e espiritual.
+        A Faculdade Zait reúne conteúdos de Teologia para estudantes, líderes, pesquisadores
+        e pessoas interessadas em aprofundar seus estudos bíblicos e acadêmicos.
       </p>
-    </section>
-
-    <section id="curso">
-      <h2>Nosso curso</h2>
       <p>
-        O curso de Teologia foi pensado para apoiar estudantes que desejam aprofundar
-        seus conhecimentos bíblicos, históricos e ministeriais.
+        Aqui você pode organizar e disponibilizar <strong>ementas</strong>, <strong>artigos</strong>,
+        apostilas e outros materiais.
       </p>
-      <a class="btn" href="#contato">Quero saber mais</a>
     </section>
 
-    <section id="contato">
+    <section class="card" id="ementas">
+      <h2>Ementas</h2>
+      <div class="grid">
+        <div class="item">
+          <span class="tag">Disciplina 1</span>
+          <h3>Introdução à Teologia</h3>
+          <p>
+            Estudo dos fundamentos da teologia, conceitos centrais, escolas teológicas
+            e princípios básicos da reflexão cristã.
+          </p>
+        </div>
+
+        <div class="item">
+          <span class="tag">Disciplina 2</span>
+          <h3>Antigo Testamento</h3>
+          <p>
+            Panorama histórico, literário e teológico dos livros do Antigo Testamento,
+            com foco em narrativa, profetas e sabedoria.
+          </p>
+        </div>
+
+        <div class="item">
+          <span class="tag">Disciplina 3</span>
+          <h3>Nova Testamento</h3>
+          <p>
+            Estudo dos evangelhos, cartas paulinas, cartas gerais e teologia do Reino
+            de Deus no contexto do Novo Testamento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="artigos">
+      <h2>Artigos</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>O papel da fé na vida cristã</h3>
+          <p>
+            Reflexão sobre a fé como elemento central da caminhada cristã e sua relação
+            com prática, conhecimento e espiritualidade.
+          </p>
+          <a class="btn" href="#">Ler artigo</a>
+        </div>
+
+        <div class="item">
+          <h3>História da Igreja</h3>
+          <p>
+            Um panorama dos principais períodos da história da igreja e seu impacto
+            na formação do pensamento cristão.
+          </p>
+          <a class="btn" href="#">Ler artigo</a>
+        </div>
+
+        <div class="item">
+          <h3>Teologia e sociedade</h3>
+          <p>
+            Como a reflexão teológica dialoga com os desafios sociais, culturais e éticos
+            da atualidade.
+          </p>
+          <a class="btn" href="#">Ler artigo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="contato">
       <h2>Contato</h2>
       <p>Email: contato@faculdadezait.edu.br</p>
       <p>WhatsApp: (98) 0000-0000</p>
